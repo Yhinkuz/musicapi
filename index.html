@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Search — Deezer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Music Search</h1>
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="search" aria-selected="true">Search</button>
+          <button class="tab" data-tab="favorites" aria-selected="false">Favorites</button>
+        </nav>
+      </header>
+
+      <section class="controls" data-view="search">
+        <form id="searchForm" autocomplete="off">
+          <input id="query" type="search" placeholder="Search songs, artists, albums… (e.g. Burna Boy City Boys)" required />
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="toolbar">
+          <div class="hint">Tip: try <code>artist:"Adele" track:"Hello"</code></div>
+          <div class="pager">
+            <button id="prev" class="btn subtle" disabled>Prev</button>
+            <span id="pageInfo" class="muted">Page 1</span>
+            <button id="next" class="btn subtle" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <ul id="grid" class="grid" aria-live="polite"></ul>
+        <div id="empty" class="empty hidden">No results. Try another query.</div>
+        <div id="loading" class="loading hidden">Loading…</div>
+        <div id="error" class="error hidden" role="alert">Something went wrong. Please try again.</div>
+      </main>
+
+      <section class="controls" data-view="favorites" hidden>
+        <div class="toolbar">
+          <div class="hint">Your saved tracks are stored locally on this device.</div>
+          <button id="clearFavs" class="btn subtle">Clear Favorites</button>
+        </div>
+        <ul id="favGrid" class="grid"></ul>
+        <div id="favEmpty" class="empty">No favorites yet.</div>
+      </section>
+
+      <footer class="player" aria-label="Audio player">
+        <div class="now">
+          <img id="nowCover" alt="cover" />
+          <div class="meta">
+            <div id="nowTitle" class="title">—</div>
+            <div id="nowArtist" class="artist muted">—</div>
+          </div>
+        </div>
+        <div class="controls-inline">
+          <button id="playPause" class="btn">Play</button>
+          <input id="seek" type="range" min="0" max="30" step="0.1" value="0" />
+          <span id="time" class="muted">0:00 / 0:30</span>
+        </div>
+        <audio id="audio"></audio>
+      </footer>
+    </div>
+
+    <template id="cardTemplate">
+      <li class="card">
+        <div class="cover-wrap">
+          <img class="cover" alt="album cover" />
+          <button class="icon play">▶</button>
+        </div>
+        <div class="info">
+          <div class="track"></div>
+          <div class="artist muted"></div>
+        </div>
+        <div class="actions">
+          <button class="icon fav" title="Add to favorites">☆</button>
+          <a class="icon ext" target="_blank" rel="noopener noreferrer" title="Open in Deezer">↗</a>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
